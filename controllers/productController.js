@@ -87,6 +87,8 @@ const getProductById = async (req, res) => {
 const updateProduct = async (req, res) => {
   try {
     const updateData = {};
+    console.log(req.body);
+    console.log(req.file);
 
     // Only allow these fields to be updated
     const allowedFields = ["name", "description", "price", "category", "stock"];
