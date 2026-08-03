@@ -3,10 +3,12 @@ const validate = (schema) => {
         const result = schema.safeParse(req.body);
 
         if(!result.success) {
+            console.log(result.error.flatten());
             return res.status(400).json({
                 success : false,
                 error: result.error.flatten().fieldErrors,
             })
+            
         }
 
         req.body = result.data;
