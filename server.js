@@ -40,7 +40,7 @@ app.use("/api/orders", require("./routes/orderRoutes"));
 app.use("/api/payment", require("./routes/paymentRoutes"));
 app.use("/api/analytics", require("./routes/analyticsRoutes"));
 
-const port = process.env.PORT || 5000;
+const port = process.env.PORT ;
 
 app.listen(port, () => {
   console.log("server is lsitening");
