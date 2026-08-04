@@ -21,7 +21,7 @@ module.exports = function orderConfirmationMessage(user, order) {
 <tr>
 <td align="center" style="background:#18181b;padding:30px;">
 <h1 style="margin:0;color:#ffffff;font-size:28px;font-weight:bold;">
-🛍️ Your Store
+🛍️ NexCart Store
 </h1>
 
 <p style="margin-top:10px;color:#d4d4d8;font-size:15px;">
@@ -39,7 +39,7 @@ Hello, ${user.name} 👋
 </h2>
 
 <p style="font-size:16px;color:#52525b;line-height:1.7;">
-Thank you for shopping with <strong>Your Store</strong>. Your order has been
+Thank you for shopping with <strong>NexCart Store</strong>. Your order has been
 placed successfully and is now being processed.
 </p>
 
@@ -125,13 +125,13 @@ with tracking details once it has been dispatched.
 </div>
 
 <p style="margin-top:35px;font-size:15px;color:#52525b;">
-Thank you for choosing <strong>Your Store</strong>. We appreciate your trust
+Thank you for choosing <strong>NexCart Store</strong>. We appreciate your trust
 and look forward to serving you again.
 </p>
 
 <p style="margin-top:35px;color:#18181b;">
 Best Regards,<br>
-<strong>Your Store Team</strong>
+<strong>NexCart Store Team</strong>
 </p>
 
 </td>
@@ -142,7 +142,7 @@ Best Regards,<br>
 <td align="center" style="padding:25px;background:#fafafa;border-top:1px solid #e5e7eb;">
 
 <p style="margin:0;font-size:13px;color:#71717a;">
-© 2026 Your Store. All Rights Reserved.
+© 2026 NexCart Store. All Rights Reserved.
 </p>
 
 <p style="margin-top:8px;font-size:12px;color:#a1a1aa;">

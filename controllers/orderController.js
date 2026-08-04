@@ -18,8 +18,10 @@ const createOrder = async (req, res) => {
 
     console.log("order : ",order);
     
+    const html = message(req.user,order);
+    const subject = "Order Successfully Placed ";
 
-    await sendMail(req.user.email, "Order Created ",message(req.user.name,order) )
+    await sendMail(req.user.email, subject ,html )
 
     res.status(201).json({
       success: true,

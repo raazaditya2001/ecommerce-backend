@@ -1,6 +1,6 @@
 const nodemailer = require('nodemailer');
 
-module.exports =  sendEmail = async ( to , text , subject = "Registration Alert, Verify your email") =>{
+module.exports =  sendEmail = async ( to , subject , html) =>{
     try{
         const transporter = nodemailer.createTransport({
             service: 'Gmail',
@@ -10,13 +10,18 @@ module.exports =  sendEmail = async ( to , text , subject = "Registration Alert,
             }
         });
 
+        console.log(html);
+
         const mailOptions = {
             from : process.env.EMAIL_USERNAME,
             to,
             subject,
-            text,
+            html: html,
         };
-        await transporter.sendMail(mailOptions);
+
+        const info = await transporter.sendMail(mailOptions);
+        console.log(info);
+        
 
     }catch(error){
         console.log(error.message);

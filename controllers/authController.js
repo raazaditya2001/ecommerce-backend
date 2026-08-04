@@ -23,8 +23,10 @@ const registerUser = async (req,res) => {
 
         if(newUser){
             const otp = Math.floor(10000 + Math.random() * 900000).toString();
+            const html = registerMsg(newUser,otp)
+            const subject = " Registration Confirmation!"
 
-             await sendEmail(email, registerMsg(newUser,otp));
+             await sendEmail(email, subject, html);
         }
        
 

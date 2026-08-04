@@ -21,7 +21,7 @@ module.exports = function registerMessage(user, otp) {
 <tr>
 <td align="center" style="background:#18181b;padding:30px;">
 <h1 style="margin:0;color:#ffffff;font-size:28px;font-weight:bold;">
-🛍️ Your Store
+🛍️ NexCart
 </h1>
 </td>
 </tr>
@@ -35,7 +35,7 @@ Welcome, ${user.name}! 👋
 </h2>
 
 <p style="font-size:16px;color:#52525b;line-height:1.7;">
-Thank you for creating an account with <strong>Your Store</strong>.
+Thank you for creating an account with <strong>NexCart Store</strong>.
 To complete your registration, please verify your email address using the OTP below.
 </p>
 
@@ -82,17 +82,17 @@ ${otp}
 
 <ul style="color:#52525b;font-size:15px;line-height:1.8;padding-left:20px;">
 <li>Never share your OTP with anyone.</li>
-<li>Your Store will never ask for your OTP.</li>
+<li>NexCart Store will never ask for your OTP.</li>
 <li>If you didn't request this email, simply ignore it.</li>
 </ul>
 
 <p style="margin-top:35px;font-size:15px;color:#52525b;">
-We're excited to have you with us and hope you enjoy shopping at Your Store.
+We're excited to have you with us and hope you enjoy shopping at NexCart Store.
 </p>
 
 <p style="margin-top:35px;color:#18181b;">
 Best Regards,<br>
-<strong>Your Store Team</strong>
+<strong>NexCart Team</strong>
 </p>
 
 </td>
@@ -103,7 +103,7 @@ Best Regards,<br>
 <td align="center" style="padding:25px;background:#fafafa;border-top:1px solid #e5e7eb;">
 
 <p style="margin:0;font-size:13px;color:#71717a;">
-© 2026 Your Store. All rights reserved.
+© 2026 NexCart Store. All rights reserved.
 </p>
 
 <p style="margin-top:8px;font-size:12px;color:#a1a1aa;">
