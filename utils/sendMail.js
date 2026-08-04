@@ -1,7 +1,11 @@
 const nodemailer = require("nodemailer");
 
-module.exports = sendEmail = async (to, subject, html) => {
+const sendEmail = async (to, subject, html) => {
   try {
+    if (!to || !subject || !html) {
+      throw new Error("to, subject and html are required.");
+    }
+
     const transporter = nodemailer.createTransport({
       host: "smtp.gmail.com",
       port: 465,
@@ -13,16 +17,32 @@ module.exports = sendEmail = async (to, subject, html) => {
       },
     });
 
+    // Optional: Verify SMTP connection
+    await transporter.verify();
+
     const mailOptions = {
       from: process.env.EMAIL_USERNAME,
       to,
       subject,
-      html: html,
+      html,
     };
 
     const info = await transporter.sendMail(mailOptions);
-    console.log(info);
+
+    console.log("✅ Email sent successfully");
+    console.log("Message ID:", info.messageId);
+
+    return info;
   } catch (error) {
-    console.log(error.message);
+    console.error("========== EMAIL ERROR ==========");
+    console.error("Message :", error.message);
+    console.error("Code    :", error.code);
+    console.error("Stack   :", error.stack);
+    console.error("=================================");
+
+    // Reject the promise so caller can catch it
+    throw error;
   }
 };
+
+module.exports = sendEmail;
