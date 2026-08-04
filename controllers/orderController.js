@@ -6,7 +6,6 @@ const message = require("../utils/orderTemp");
 const createOrder = async (req, res) => {
   try {
     const { items, totalAmount, address, paymentId } = req.body;
-    console.log("Body :", req.body);
 
     const order = await Order.create({
       user: req.user._id,
@@ -16,24 +15,28 @@ const createOrder = async (req, res) => {
       paymentId,
     });
 
-    console.log("order : ",order);
-    
-    const html = message(req.user,order);
-    const subject = "Order Successfully Placed ";
-
-    await sendMail(req.user.email, subject ,html )
-
+    // Send response immediately
     res.status(201).json({
       success: true,
       message: "Order placed successfully",
       order,
     });
+
+    // Send email in background
+    const html = message(req.user, order);
+    const subject = "Order Successfully Placed";
+
+    sendMail(req.user.email, subject, html)
+      .then(() => console.log("Order email sent"))
+      .catch((err) => console.error("Email failed:", err));
+
   } catch (error) {
+    console.error(error);
+
     res.status(500).json({
       success: false,
       message: error.message,
     });
-    console.log(error);
   }
 };
 
